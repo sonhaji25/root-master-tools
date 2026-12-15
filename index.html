@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071b17">
-<title>ROOT MASTER TOOLS</title>
+<title>ROOT MASTER TOOLS v1.4</title>
 <style>
 :root{--bg:#07110f;--panel:#10221d;--panel2:#142b24;--line:#25483b;--green:#38d996;--mint:#b9f5dc;--muted:#9bb5aa;--white:#f4fff9;--amber:#ffd27a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#123b2c 0,#07110f 42%);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 header{padding:24px 18px 18px;border-bottom:1px solid var(--line);background:#07110fdd;position:sticky;top:0;backdrop-filter:blur(12px);z-index:2}
 .wrap{max-width:980px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#35d993,#0c7651);display:grid;place-items:center;color:#052218;font-weight:900;font-size:21px}.brand h1{font-size:18px;line-height:1.15;margin:0;letter-spacing:.5px}.brand small{color:var(--mint)}
 main{max-width:980px;margin:auto;padding:20px 16px 48px}.hero{padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#123328,#0c1d18);margin-bottom:18px}.eyebrow{color:var(--green);font-weight:800;font-size:12px;letter-spacing:1.5px}.hero h2{font-size:27px;line-height:1.15;margin:8px 0}.hero p{color:var(--muted);margin:8px 0 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px}.card h3{margin:0 0 7px;font-size:17px}.card p,.hint{color:var(--muted);font-size:13px}.icon{font-size:24px;margin-bottom:8px}.btn{display:inline-block;border:0;border-radius:12px;padding:12px 16px;background:var(--green);color:#052218;font-weight:800;text-decoration:none;cursor:pointer}.btn.secondary{background:#1d3b30;color:var(--mint);border:1px solid var(--line)}label{display:block;color:var(--mint);font-size:13px;margin:12px 0 5px}input,select{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#081510;color:var(--white);font:inherit}input:focus,select:focus{outline:2px solid var(--green)}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.result{padding:12px;border-radius:12px;background:#0a1813;border:1px solid var(--line);margin-top:12px;color:var(--mint)}.notice{border-left:4px solid var(--amber);background:#2b2415;color:#ffe7b6;padding:13px;border-radius:10px;font-size:13px;margin:16px 0}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--mint);font-size:11px;margin:3px}.steps{padding-left:20px;color:var(--muted)}.steps li{margin:8px 0}.history-item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#0a1813}.history-item small{color:var(--muted)}.print-only{display:none}@media print{body{background:#fff;color:#111}header,.no-print,button{display:none!important}main{max-width:none;padding:0}.card,.hero{background:#fff;color:#111;border:1px solid #bbb;break-inside:avoid}.card p,.hint,.hero p,footer{color:#333}.result,.history-item{background:#fff;color:#111;border:1px solid #aaa}.print-only{display:block}}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+
+.customer-row{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#0a1813}
+.customer-row .meta{color:var(--muted);font-size:12px;margin:4px 0 9px}
+.searchbox{margin:10px 0 14px}
 </style>
 </head>
 <body>
@@ -35,9 +39,19 @@ main{max-width:980px;margin:auto;padding:20px 16px 48px}.hero{padding:24px;borde
 <section class="card"><div class="icon">🛡️</div><h3>Kompatibilitas root</h3><p>Status awal selalu <b>Perlu verifikasi teknisi</b>. Jangan menjanjikan root berhasil sebelum memastikan varian perangkat, firmware, metode resmi, dan ketersediaan berkas yang tepat.</p><span class="tag">Tidak melakukan root otomatis</span><span class="tag">Tidak melewati kunci keamanan</span></section>
 </div>
 <section class="card no-print"><div class="icon">🗂️</div><h3>Riwayat pemeriksaan di perangkat ini</h3><p>Riwayat ini hanya tersimpan pada browser HP yang digunakan, bukan dikirim ke server.</p><div id="historyList">Belum ada catatan tersimpan.</div><button class="btn secondary" type="button" onclick="clearHistory()">Hapus semua riwayat lokal</button></section>
+
+<section class="card no-print" id="customerDatabase">
+ <div class="icon">👥</div><h3>Database pelanggan</h3>
+ <p>Data pelanggan dikumpulkan dari laporan pemeriksaan yang tersimpan di browser ini. Anda dapat mencari, mengubah, menghapus data pelanggan, dan mengekspor daftar ke CSV.</p>
+ <input class="searchbox" id="customerSearch" type="search" placeholder="Cari nama atau nomor HP..." oninput="renderCustomers()" aria-label="Cari pelanggan">
+ <div id="customerCount" class="hint">Memuat database...</div>
+ <div id="customerList">Belum ada data pelanggan.</div>
+ <button class="btn secondary" type="button" onclick="exportCustomersCSV()">Ekspor database CSV</button>
+ <p class="hint">Catatan: database ini hanya berada di browser/perangkat ini. Ekspor CSV secara berkala sebagai cadangan. Hindari menyimpan data rahasia pelanggan.</p>
+</section>
 <section class="card"><div class="icon">🧰</div><h3>Checklist sebelum menerima pelanggan</h3><label><input type="checkbox" class="check"> Pemilik menyetujui pemeriksaan dan memahami risikonya.</label><label><input type="checkbox" class="check"> Model lengkap dan kode model sudah dicatat.</label><label><input type="checkbox" class="check"> Cadangan data sudah dibuat dan diuji.</label><label><input type="checkbox" class="check"> Panduan serta firmware cocok dengan varian perangkat.</label><label><input type="checkbox" class="check"> Pelanggan mengetahui kemungkinan kehilangan data/garansi.</label></section>
 <div class="notice"><b>Batas kemampuan versi awal:</b> halaman ini adalah dashboard pencatatan dan panduan. Website yang dibuka di HP tidak dapat menjalankan ADB/Fastboot, membuka bootloader, atau memasang Magisk sendiri. Proses teknis memerlukan perangkat/komputer pendamping dan tindakan langsung pemilik HP.</div>
-<footer>ROOT MASTER TOOLS • Versi 1.3 • Gunakan hanya pada perangkat milik sendiri atau dengan izin pemilik.</footer>
+<footer>ROOT MASTER TOOLS • Versi 1.4 • Gunakan hanya pada perangkat milik sendiri atau dengan izin pemilik.</footer>
 </main>
 <script>
 async function detectDevice(){
@@ -67,10 +81,16 @@ function renderReport(d){return `<b>Laporan pemeriksaan ROOT MASTER TOOLS</b><br
 function checkDevice(){
  const brand=document.getElementById('brand').value, model=document.getElementById('model').value.trim(), android=document.getElementById('android').value.trim(), region=document.getElementById('region').value.trim(), boot=document.getElementById('boot').value;
  if(!brand||!model){document.getElementById('deviceResult').textContent='Mohon isi merek dan model lengkap terlebih dahulu.';return;}
- const data={date:new Date().toLocaleString('id-ID'),customer:document.getElementById('customer').value.trim(),contact:document.getElementById('contact').value.trim(),brand,model,android:android||'Belum diisi',region:region||'Belum diisi',boot,status:'Perlu verifikasi teknisi'};
+ const customer=document.getElementById('customer').value.trim();
+ const contact=document.getElementById('contact').value.trim();
+ const customerId=(customer||contact)?getOrCreateCustomer(customer,contact):'';
+ const data={date:new Date().toLocaleString('id-ID'),customer,contact,customerId,brand,model,android:android||'Belum diisi',region:region||'Belum diisi',boot,status:'Perlu verifikasi teknisi'};
  currentReport=data;
- const rows=getHistory();rows.unshift(data);try{localStorage.setItem('rmt_device_reports',JSON.stringify(rows.slice(0,50)));}catch(e){document.getElementById('deviceResult').textContent='Penyimpanan browser penuh atau tidak tersedia. Salin/cetak laporan sebelum meninggalkan halaman.';}
- document.getElementById('deviceResult').innerHTML=renderReport(data);showHistory();
+ const rows=getHistory();rows.unshift(data);
+ try{localStorage.setItem('rmt_device_reports',JSON.stringify(rows.slice(0,200)));}
+ catch(e){document.getElementById('deviceResult').textContent='Penyimpanan browser penuh atau tidak tersedia. Ekspor/cetak laporan sebelum meninggalkan halaman.';return;}
+ document.getElementById('deviceResult').innerHTML=renderReport(data);
+ showHistory();renderCustomers();
 }
 function printData(data){if(!data){alert('Belum ada laporan. Simpan hasil pemeriksaan terlebih dahulu.');return;}currentReport=data;document.getElementById('deviceResult').innerHTML=renderReport(data);window.print();}
 function printCurrent(){printData(currentReport)}
@@ -79,7 +99,84 @@ function printSaved(index){printData(getHistory()[index])}
 function downloadCurrentPDF(){if(!currentReport){alert("Simpan hasil pemeriksaan terlebih dahulu.");return;}printData(currentReport)}
 function downloadSavedPDF(index){const rows=getHistory();if(!rows[index]){alert("Laporan tidak ditemukan.");return;}printData(rows[index])}
 function clearHistory(){if(!confirm('Hapus seluruh riwayat yang tersimpan di browser ini?'))return;localStorage.removeItem('rmt_device_reports');showHistory();}
-document.addEventListener('DOMContentLoaded',showHistory);
+
+function getCustomers(){
+ try{return JSON.parse(localStorage.getItem('rmt_customers')||'[]')}catch(e){return []}
+}
+function saveCustomers(rows){
+ try{localStorage.setItem('rmt_customers',JSON.stringify(rows));return true}catch(e){alert('Penyimpanan browser penuh. Ekspor database lalu kosongkan ruang.');return false}
+}
+function customerKey(name,contact){
+ const phone=String(contact||'').replace(/\D/g,'');
+ if(phone)return 'hp:'+phone;
+ return 'nama:'+String(name||'').trim().toLowerCase();
+}
+function getOrCreateCustomer(name,contact){
+ const rows=getCustomers(), key=customerKey(name,contact);
+ let found=rows.find(c=>c.key===key);
+ if(found){
+  if(name)found.name=name;
+  if(contact)found.contact=contact;
+  found.updatedAt=new Date().toISOString();
+  saveCustomers(rows);return found.id;
+ }
+ const id='C'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ rows.unshift({id,key,name:name||'Tanpa nama',contact:contact||'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
+ saveCustomers(rows);return id;
+}
+function customerReportCount(id){
+ return getHistory().filter(r=>r.customerId===id).length;
+}
+function renderCustomers(){
+ const box=document.getElementById('customerList');
+ if(!box)return;
+ const q=(document.getElementById('customerSearch')?.value||'').trim().toLowerCase();
+ const all=getCustomers();
+ const rows=all.filter(c=>(c.name||'').toLowerCase().includes(q)||(c.contact||'').toLowerCase().includes(q));
+ const count=document.getElementById('customerCount');
+ if(count)count.textContent=all.length+' pelanggan tersimpan • '+rows.length+' ditampilkan';
+ if(!rows.length){box.textContent=all.length?'Pelanggan tidak ditemukan.':'Belum ada pelanggan. Simpan pemeriksaan dengan mengisi nama atau kontak pelanggan.';return;}
+ box.innerHTML=rows.map(c=>`<div class="customer-row"><b>${escapeHtml(c.name)}</b><div class="meta">${escapeHtml(c.contact||'Kontak belum diisi')} • ${customerReportCount(c.id)} laporan</div><button class="btn secondary" type="button" onclick="viewCustomerReports('${encodeURIComponent(c.id)}')">Riwayat</button> <button class="btn secondary" type="button" onclick="editCustomer('${encodeURIComponent(c.id)}')">Edit</button> <button class="btn secondary" type="button" onclick="deleteCustomer('${encodeURIComponent(c.id)}')">Hapus</button></div>`).join('');
+}
+function viewCustomerReports(encodedId){
+ const id=decodeURIComponent(encodedId);
+ const c=getCustomers().find(x=>x.id===id);if(!c)return;
+ const rows=getHistory().filter(r=>r.customerId===id);
+ if(!rows.length){alert('Belum ada laporan yang terhubung dengan pelanggan ini.');return;}
+ const lines=rows.map(r=>`${r.date} — ${r.brand} ${r.model} — Android ${r.android} — Bootloader: ${r.boot}`).join('\n');
+ alert('RIWAYAT: '+c.name+'\n'+(c.contact||'')+'\n\n'+lines);
+}
+function editCustomer(encodedId){
+ const id=decodeURIComponent(encodedId), rows=getCustomers(), c=rows.find(x=>x.id===id);if(!c)return;
+ const name=prompt('Ubah nama pelanggan:',c.name);if(name===null)return;
+ const contact=prompt('Ubah nomor kontak:',c.contact||'');if(contact===null)return;
+ c.name=name.trim()||'Tanpa nama';c.contact=contact.trim();c.key=customerKey(c.name,c.contact);c.updatedAt=new Date().toISOString();
+ if(!saveCustomers(rows))return;
+ const history=getHistory().map(r=>r.customerId===id?{...r,customer:c.name,contact:c.contact}:r);
+ try{localStorage.setItem('rmt_device_reports',JSON.stringify(history));}catch(e){}
+ renderCustomers();showHistory();
+}
+function deleteCustomer(encodedId){
+ const id=decodeURIComponent(encodedId), rows=getCustomers(), c=rows.find(x=>x.id===id);if(!c)return;
+ if(!confirm('Hapus data pelanggan '+c.name+'? Riwayat pemeriksaan lama tetap disimpan, tetapi tidak lagi terhubung ke data pelanggan ini.'))return;
+ saveCustomers(rows.filter(x=>x.id!==id));
+ const history=getHistory().map(r=>r.customerId===id?({...r,customerId:''}):r);
+ try{localStorage.setItem('rmt_device_reports',JSON.stringify(history));}catch(e){}
+ renderCustomers();showHistory();
+}
+function csvCell(value){return '"'+String(value??'').replace(/"/g,'""')+'"';}
+function exportCustomersCSV(){
+ const customers=getCustomers();
+ if(!customers.length){alert('Belum ada data pelanggan untuk diekspor.');return;}
+ const rows=[['Nama pelanggan','Nomor kontak','Jumlah laporan','Tanggal dibuat']];
+ customers.forEach(c=>rows.push([c.name,c.contact,customerReportCount(c.id),c.createdAt||'']));
+ const csv='\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='database-pelanggan-root-master-tools.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+
+document.addEventListener('DOMContentLoaded',()=>{showHistory();renderCustomers();});
 
 </script>
 </body></html>
