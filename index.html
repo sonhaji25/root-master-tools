@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071b17">
-<title>ROOT MASTER TOOLS v1.6 - ROOT ENGINE</title>
+<title>ROOT MASTER TOOLS v1.7 - DEVICE COMPATIBILITY</title>
 <style>
 :root{--bg:#07110f;--panel:#10221d;--panel2:#142b24;--line:#25483b;--green:#38d996;--mint:#b9f5dc;--muted:#9bb5aa;--white:#f4fff9;--amber:#ffd27a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#123b2c 0,#07110f 42%);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -61,7 +61,7 @@ main{max-width:980px;margin:auto;padding:20px 16px 48px}.hero{padding:24px;borde
 </div>
 
 <section class="card" id="rootEngine">
- <div class="icon">⚙️</div><h3>ROOT ENGINE v1.6 — Analisis Kesiapan Root</h3>
+ <div class="icon">⚙️</div><h3>ROOT ENGINE v1.7 — Analisis Kesiapan Root</h3>
  <p>Mesin analisis awal untuk berbagai merek Android. Hasilnya adalah penyaringan teknis, bukan jaminan perangkat kompatibel atau root berhasil.</p>
  <div class="formgrid">
   <div><label for="engineBrand">Merek perangkat</label>
@@ -95,6 +95,39 @@ main{max-width:980px;margin:auto;padding:20px 16px 48px}.hero{padding:24px;borde
 
 <section class="card no-print"><div class="icon">🗂️</div><h3>Riwayat pemeriksaan di perangkat ini</h3><p>Riwayat ini hanya tersimpan pada browser HP yang digunakan, bukan dikirim ke server.</p><div id="historyList">Belum ada catatan tersimpan.</div><button class="btn secondary" type="button" onclick="clearHistory()">Hapus semua riwayat lokal</button></section>
 
+
+<section class="card no-print" id="compatDatabase">
+ <div class="icon">🗃️</div><h3>DEVICE COMPATIBILITY DATABASE v1.7</h3>
+ <p>Database referensi teknisi untuk semua merek Android. Catatan baru berstatus <b>Belum diverifikasi</b> sampai sumber resmi dan kecocokan varian diperiksa.</p>
+ <input class="searchbox" id="compatSearch" type="search" placeholder="Cari merek, model, kode model, Android..." oninput="renderCompatDatabase()" aria-label="Cari kompatibilitas perangkat">
+ <div class="formgrid">
+  <div><label for="compatBrand">Merek</label><input id="compatBrand" placeholder="Contoh: Xiaomi / Samsung"></div>
+  <div><label for="compatModel">Model dan kode model</label><input id="compatModel" placeholder="Masukkan kode model lengkap"></div>
+  <div><label for="compatAndroid">Versi Android / build</label><input id="compatAndroid" placeholder="Versi Android dan build"></div>
+  <div><label for="compatRegion">Wilayah / varian</label><input id="compatRegion" placeholder="Indonesia / Global / operator"></div>
+  <div><label for="compatUnlock">Dukungan unlock bootloader</label>
+   <select id="compatUnlock"><option value="unknown">Belum diverifikasi</option><option value="yes">Ada dokumentasi resmi</option><option value="no">Tidak tersedia menurut sumber resmi</option><option value="conditional">Bersyarat / terbatas</option></select>
+  </div>
+  <div><label for="compatRoot">Status metode root</label>
+   <select id="compatRoot"><option value="unknown">Belum diverifikasi</option><option value="documented">Ada dokumentasi spesifik model</option><option value="notdocumented">Belum ditemukan dokumentasi spesifik</option><option value="unsupported">Tidak didukung / tidak diketahui aman</option></select>
+  </div>
+  <div><label for="compatFirmware">Kecocokan firmware / boot image</label>
+   <select id="compatFirmware"><option value="unknown">Belum diperiksa</option><option value="exact">Sudah dicocokkan dengan build persis</option><option value="mismatch">Tidak cocok</option><option value="unavailable">Berkas belum tersedia</option></select>
+  </div>
+  <div><label for="compatReviewed">Tanggal verifikasi</label><input id="compatReviewed" type="date"></div>
+ </div>
+ <label for="compatSource">Tautan sumber resmi / dokumentasi</label>
+ <input id="compatSource" type="url" placeholder="https://... (halaman produsen atau dokumentasi teknis terpercaya)">
+ <label for="compatNotes">Catatan teknisi</label>
+ <input id="compatNotes" placeholder="Catat batasan, syarat, atau catatan varian">
+ <button class="btn" type="button" style="margin-top:14px" onclick="saveCompatRecord()">Simpan data perangkat</button>
+ <button class="btn secondary" type="button" onclick="resetCompatForm()">Bersihkan formulir</button>
+ <button class="btn secondary" type="button" onclick="exportCompatCSV()">Ekspor CSV</button>
+ <div id="compatMessage" class="result" aria-live="polite">Belum ada catatan kompatibilitas. Tambahkan data setelah memeriksa sumber.</div>
+ <div id="compatList"></div>
+ <p class="hint">Database disimpan lokal di browser ini (localStorage), bukan database online bersama. Jangan menandai “terverifikasi” tanpa bukti untuk kode model, wilayah, dan build yang tepat. Jangan menyimpan IMEI atau kredensial.</p>
+</section>
+
 <section class="card no-print" id="customerDatabase">
  <div class="icon">👥</div><h3>Database pelanggan</h3>
  <p>Data pelanggan dikumpulkan dari laporan pemeriksaan yang tersimpan di browser ini. Anda dapat mencari, mengubah, menghapus data pelanggan, dan mengekspor daftar ke CSV.</p>
@@ -106,7 +139,7 @@ main{max-width:980px;margin:auto;padding:20px 16px 48px}.hero{padding:24px;borde
 </section>
 <section class="card"><div class="icon">🧰</div><h3>Checklist sebelum menerima pelanggan</h3><label><input type="checkbox" class="check"> Pemilik menyetujui pemeriksaan dan memahami risikonya.</label><label><input type="checkbox" class="check"> Model lengkap dan kode model sudah dicatat.</label><label><input type="checkbox" class="check"> Cadangan data sudah dibuat dan diuji.</label><label><input type="checkbox" class="check"> Panduan serta firmware cocok dengan varian perangkat.</label><label><input type="checkbox" class="check"> Pelanggan mengetahui kemungkinan kehilangan data/garansi.</label></section>
 <div class="notice"><b>Batas kemampuan versi awal:</b> halaman ini adalah dashboard pencatatan dan panduan. Website yang dibuka di HP tidak dapat menjalankan ADB/Fastboot, membuka bootloader, atau memasang Magisk sendiri. Proses teknis memerlukan perangkat/komputer pendamping dan tindakan langsung pemilik HP.</div>
-<footer>ROOT MASTER TOOLS • Versi 1.6 • Gunakan hanya pada perangkat milik sendiri atau dengan izin pemilik.</footer>
+<footer>ROOT MASTER TOOLS • Versi 1.7 • Gunakan hanya pada perangkat milik sendiri atau dengan izin pemilik.</footer>
 </main>
 <script>
 async function detectDevice(){
@@ -293,7 +326,7 @@ function analyzeRootReadiness(){
  if(firmware==='')findings.push('Kecocokan boot image belum diketahui.');
  if(brand==='Huawei')findings.push('Dukungan unlock/root dapat sangat terbatas pada sebagian model; wajib cek kebijakan resmi dan dokumentasi model spesifik.');
  const lines=[
-  'HASIL ANALISIS ROOT MASTER TOOLS v1.6',
+  'HASIL ANALISIS ROOT MASTER TOOLS v1.7',
   'Status: '+status,
   'Merek: '+brand,
   'Model/kode model: '+model,
@@ -320,7 +353,94 @@ function copyRootAnalysis(){
  }else{prompt('Salin hasil analisis ini:',latestRootAnalysis);}
 }
 
-document.addEventListener('DOMContentLoaded',()=>{showHistory();renderCustomers();refreshDashboard();});
+
+let editingCompatId = '';
+function getCompatRecords(){
+ try{const x=JSON.parse(localStorage.getItem('rmt_compat_database')||'[]');return Array.isArray(x)?x:[]}
+ catch(e){return []}
+}
+function saveCompatRecords(rows){
+ try{localStorage.setItem('rmt_compat_database',JSON.stringify(rows));return true}
+ catch(e){alert('Penyimpanan gagal. Periksa ruang penyimpanan browser.');return false}
+}
+function resetCompatForm(){
+ ['compatBrand','compatModel','compatAndroid','compatRegion','compatSource','compatNotes','compatReviewed'].forEach(id=>document.getElementById(id).value='');
+ document.getElementById('compatUnlock').value='unknown';
+ document.getElementById('compatRoot').value='unknown';
+ document.getElementById('compatFirmware').value='unknown';
+ editingCompatId='';
+ document.getElementById('compatMessage').textContent='Formulir siap untuk data perangkat baru.';
+}
+function saveCompatRecord(){
+ const val=id=>(document.getElementById(id).value||'').trim();
+ const brand=val('compatBrand'), model=val('compatModel');
+ if(!brand||!model){document.getElementById('compatMessage').textContent='Merek dan model/kode model wajib diisi.';return;}
+ const source=val('compatSource');
+ if(source && !/^https:\/\//i.test(source)){
+  document.getElementById('compatMessage').textContent='Gunakan tautan HTTPS untuk sumber dokumentasi.';return;
+ }
+ const rows=getCompatRecords();
+ const item={
+  id:editingCompatId||('compat_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),
+  brand,model,android:val('compatAndroid'),region:val('compatRegion'),
+  unlock:val('compatUnlock'),root:val('compatRoot'),firmware:val('compatFirmware'),
+  reviewed:val('compatReviewed'),source,notes:val('compatNotes'),
+  updatedAt:new Date().toISOString()
+ };
+ const index=rows.findIndex(x=>x.id===item.id);
+ if(index>=0)rows[index]=item;else rows.unshift(item);
+ if(!saveCompatRecords(rows))return;
+ document.getElementById('compatMessage').textContent='Data perangkat berhasil '+(index>=0?'diperbarui.':'disimpan.')+' Status tidak otomatis dianggap terverifikasi.';
+ resetCompatForm();renderCompatDatabase();
+}
+function compatLabel(type,value){
+ const labels={
+  unlock:{unknown:'Belum diverifikasi',yes:'Ada dokumentasi resmi',no:'Tidak tersedia menurut sumber resmi',conditional:'Bersyarat / terbatas'},
+  root:{unknown:'Belum diverifikasi',documented:'Ada dokumentasi spesifik model',notdocumented:'Belum ditemukan dokumentasi spesifik',unsupported:'Tidak didukung / belum diketahui aman'},
+  firmware:{unknown:'Belum diperiksa',exact:'Dicocokkan dengan build persis',mismatch:'Tidak cocok',unavailable:'Berkas belum tersedia'}
+ };
+ return (labels[type]&&labels[type][value])||'Belum diverifikasi';
+}
+function renderCompatDatabase(){
+ const box=document.getElementById('compatList');if(!box)return;
+ const q=(document.getElementById('compatSearch')?.value||'').toLowerCase().trim();
+ const rows=getCompatRecords().filter(r=>[r.brand,r.model,r.android,r.region,r.notes].join(' ').toLowerCase().includes(q));
+ if(!rows.length){box.innerHTML='<div class="history-item">Tidak ada data yang cocok. Tambahkan data perangkat di formulir atas.</div>';return;}
+ box.innerHTML=rows.map(r=>`<div class="history-item">
+  <b>${escapeHtml(r.brand)} — ${escapeHtml(r.model)}</b><br>
+  <small>Android/build: ${escapeHtml(r.android||'Belum dicatat')} • Wilayah: ${escapeHtml(r.region||'Belum dicatat')}</small><br>
+  Unlock: ${escapeHtml(compatLabel('unlock',r.unlock))}<br>
+  Metode root: ${escapeHtml(compatLabel('root',r.root))}<br>
+  Firmware: ${escapeHtml(compatLabel('firmware',r.firmware))}<br>
+  <small>Verifikasi: ${escapeHtml(r.reviewed||'Belum dicatat')} • Sumber: ${r.source?`<a href="${escapeHtml(r.source)}" target="_blank" rel="noopener noreferrer">Buka dokumentasi</a>`:'Belum dicantumkan'}</small>
+  ${r.notes?`<p>${escapeHtml(r.notes)}</p>`:''}
+  <button class="btn secondary" type="button" onclick="editCompatRecord('${r.id}')">Edit</button>
+  <button class="btn secondary" type="button" onclick="deleteCompatRecord('${r.id}')">Hapus</button>
+ </div>`).join('');
+}
+function editCompatRecord(id){
+ const r=getCompatRecords().find(x=>x.id===id);if(!r)return;
+ const map={compatBrand:r.brand,compatModel:r.model,compatAndroid:r.android,compatRegion:r.region,compatUnlock:r.unlock,compatRoot:r.root,compatFirmware:r.firmware,compatReviewed:r.reviewed,compatSource:r.source,compatNotes:r.notes};
+ Object.entries(map).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.value=v||'';});
+ editingCompatId=id;
+ document.getElementById('compatMessage').textContent='Mengedit data perangkat. Tekan Simpan data perangkat untuk menyimpan perubahan.';
+ document.getElementById('compatDatabase').scrollIntoView({behavior:'smooth'});
+}
+function deleteCompatRecord(id){
+ if(!confirm('Hapus catatan kompatibilitas ini dari browser?'))return;
+ saveCompatRecords(getCompatRecords().filter(x=>x.id!==id));renderCompatDatabase();
+}
+function exportCompatCSV(){
+ const rows=getCompatRecords();
+ if(!rows.length){alert('Belum ada data kompatibilitas untuk diekspor.');return;}
+ const keys=['brand','model','android','region','unlock','root','firmware','reviewed','source','notes'];
+ const csv='\uFEFF'+[keys,...rows.map(r=>keys.map(k=>r[k]||''))].map(row=>row.map(csvCell).join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='root-master-tools-device-compatibility.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+
+document.addEventListener('DOMContentLoaded',()=>{showHistory();renderCustomers();refreshDashboard();renderCompatDatabase();});
 
 </script>
 </body></html>
