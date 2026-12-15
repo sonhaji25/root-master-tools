@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071b17">
-<title>ROOT MASTER TOOLS v1.5</title>
+<title>ROOT MASTER TOOLS v1.6 - ROOT ENGINE</title>
 <style>
 :root{--bg:#07110f;--panel:#10221d;--panel2:#142b24;--line:#25483b;--green:#38d996;--mint:#b9f5dc;--muted:#9bb5aa;--white:#f4fff9;--amber:#ffd27a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#123b2c 0,#07110f 42%);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -59,6 +59,40 @@ main{max-width:980px;margin:auto;padding:20px 16px 48px}.hero{padding:24px;borde
 <section class="card"><div class="icon">🔓</div><h3>Pemeriksaan bootloader</h3><p>Tools web ini tidak dapat membaca status bootloader secara langsung dari browser. Status harus dikonfirmasi oleh pemilik perangkat melalui menu atau prosedur resmi perangkat.</p><div class="notice">Membuka bootloader sering menghapus seluruh data dan dapat memengaruhi garansi, keamanan, serta aplikasi perbankan.</div></section>
 <section class="card"><div class="icon">🛡️</div><h3>Kompatibilitas root</h3><p>Status awal selalu <b>Perlu verifikasi teknisi</b>. Jangan menjanjikan root berhasil sebelum memastikan varian perangkat, firmware, metode resmi, dan ketersediaan berkas yang tepat.</p><span class="tag">Tidak melakukan root otomatis</span><span class="tag">Tidak melewati kunci keamanan</span></section>
 </div>
+
+<section class="card" id="rootEngine">
+ <div class="icon">⚙️</div><h3>ROOT ENGINE v1.6 — Analisis Kesiapan Root</h3>
+ <p>Mesin analisis awal untuk berbagai merek Android. Hasilnya adalah penyaringan teknis, bukan jaminan perangkat kompatibel atau root berhasil.</p>
+ <div class="formgrid">
+  <div><label for="engineBrand">Merek perangkat</label>
+   <select id="engineBrand">
+    <option value="">Pilih merek</option>
+    <option>Samsung</option><option>Xiaomi</option><option>Redmi</option><option>POCO</option>
+    <option>OPPO</option><option>vivo</option><option>realme</option><option>Infinix</option>
+    <option>TECNO</option><option>Motorola</option><option>Google Pixel</option><option>ASUS</option>
+    <option>OnePlus</option><option>Nokia</option><option>Sony</option><option>Huawei</option><option>Lainnya</option>
+   </select>
+  </div>
+  <div><label for="engineModel">Model lengkap / kode model</label><input id="engineModel" placeholder="Contoh: 25078RA3EY"></div>
+  <div><label for="engineAndroid">Versi Android</label><input id="engineAndroid" placeholder="Contoh: Android 16"></div>
+  <div><label for="engineBuild">Nomor build / versi firmware</label><input id="engineBuild" placeholder="Isi dari Tentang ponsel"></div>
+  <div><label for="engineRegion">Wilayah / varian</label><input id="engineRegion" placeholder="Indonesia / Global / operator"></div>
+  <div><label for="engineBoot">Status bootloader</label>
+   <select id="engineBoot"><option value="">Pilih status</option><option value="locked">Terkunci</option><option value="unlocked">Sudah terbuka</option><option value="unknown">Tidak tahu / belum diperiksa</option></select>
+  </div>
+  <div><label for="engineFirmware">Firmware/boot image yang tersedia</label>
+   <select id="engineFirmware"><option value="">Belum diketahui</option><option value="exact">Sudah ada dan cocok persis dengan build perangkat</option><option value="different">Ada, tetapi build/varian berbeda</option><option value="none">Belum ada</option></select>
+  </div>
+  <div><label for="engineConsent">Izin pemilik perangkat</label>
+   <select id="engineConsent"><option value="">Pilih status izin</option><option value="yes">Ada izin pemilik</option><option value="no">Belum ada izin</option></select>
+  </div>
+ </div>
+ <button class="btn" type="button" style="margin-top:14px" onclick="analyzeRootReadiness()">Analisis kesiapan root</button>
+ <button class="btn secondary" type="button" onclick="copyRootAnalysis()">Salin hasil analisis</button>
+ <div id="rootEngineResult" class="result" aria-live="polite">Isi data perangkat lalu tekan Analisis kesiapan root.</div>
+ <p class="hint">Privasi: analisis berjalan di browser. Jangan masukkan IMEI, kata sandi, akun, atau kode rahasia. Data analisis tidak dikirim ke server dan tidak disimpan sebagai riwayat secara otomatis.</p>
+</section>
+
 <section class="card no-print"><div class="icon">🗂️</div><h3>Riwayat pemeriksaan di perangkat ini</h3><p>Riwayat ini hanya tersimpan pada browser HP yang digunakan, bukan dikirim ke server.</p><div id="historyList">Belum ada catatan tersimpan.</div><button class="btn secondary" type="button" onclick="clearHistory()">Hapus semua riwayat lokal</button></section>
 
 <section class="card no-print" id="customerDatabase">
@@ -72,7 +106,7 @@ main{max-width:980px;margin:auto;padding:20px 16px 48px}.hero{padding:24px;borde
 </section>
 <section class="card"><div class="icon">🧰</div><h3>Checklist sebelum menerima pelanggan</h3><label><input type="checkbox" class="check"> Pemilik menyetujui pemeriksaan dan memahami risikonya.</label><label><input type="checkbox" class="check"> Model lengkap dan kode model sudah dicatat.</label><label><input type="checkbox" class="check"> Cadangan data sudah dibuat dan diuji.</label><label><input type="checkbox" class="check"> Panduan serta firmware cocok dengan varian perangkat.</label><label><input type="checkbox" class="check"> Pelanggan mengetahui kemungkinan kehilangan data/garansi.</label></section>
 <div class="notice"><b>Batas kemampuan versi awal:</b> halaman ini adalah dashboard pencatatan dan panduan. Website yang dibuka di HP tidak dapat menjalankan ADB/Fastboot, membuka bootloader, atau memasang Magisk sendiri. Proses teknis memerlukan perangkat/komputer pendamping dan tindakan langsung pemilik HP.</div>
-<footer>ROOT MASTER TOOLS • Versi 1.5 • Gunakan hanya pada perangkat milik sendiri atau dengan izin pemilik.</footer>
+<footer>ROOT MASTER TOOLS • Versi 1.6 • Gunakan hanya pada perangkat milik sendiri atau dengan izin pemilik.</footer>
 </main>
 <script>
 async function detectDevice(){
@@ -218,6 +252,72 @@ function refreshDashboard(){
  if(!recent)return;
  if(!reports.length){recent.textContent='Belum ada laporan pemeriksaan.';return;}
  recent.innerHTML=reports.slice(0,5).map(r=>`<div class="recent-row"><b>${escapeHtml(r.customer||'Tanpa nama pelanggan')}</b><br>${escapeHtml(r.brand)} ${escapeHtml(r.model)}<br><small>${escapeHtml(r.date)} • ${escapeHtml(r.status||'Perlu verifikasi teknisi')}</small></div>`).join('');
+}
+
+
+let latestRootAnalysis = '';
+function analyzeRootReadiness(){
+ const get=id=>(document.getElementById(id)?.value||'').trim();
+ const brand=get('engineBrand'), model=get('engineModel'), android=get('engineAndroid');
+ const build=get('engineBuild'), region=get('engineRegion'), boot=get('engineBoot');
+ const firmware=get('engineFirmware'), consent=get('engineConsent');
+ const out=document.getElementById('rootEngineResult');
+ if(!brand||!model||!boot||!consent){
+  out.textContent='Lengkapi minimal merek, model/kode model, status bootloader, dan izin pemilik.';
+  latestRootAnalysis='';return;
+ }
+ const findings=[];
+ let status='PERLU VERIFIKASI TEKNISI';
+ let advice='Belum cukup bukti untuk menyatakan perangkat kompatibel. Cocokkan dokumentasi resmi untuk kode model, wilayah, dan build firmware yang persis.';
+ if(consent==='no'){
+  status='JANGAN LANJUT — IZIN BELUM ADA';
+  advice='Minta persetujuan pemilik perangkat terlebih dahulu. Jangan melakukan perubahan sistem tanpa izin.';
+ } else if(boot==='locked'){
+  status='BELUM SIAP UNTUK PATCH / PEMASANGAN ROOT';
+  advice='Bootloader masih terkunci. Periksa apakah produsen menyediakan prosedur unlock resmi untuk kode model dan wilayah ini. Unlock dapat menghapus data dan menurunkan keamanan.';
+ } else if(boot==='unknown'){
+  status='PERLU PEMERIKSAAN BOOTLOADER';
+  advice='Status bootloader belum diketahui. Verifikasi langsung pada perangkat menggunakan prosedur resmi produsen sebelum memilih metode.';
+ } else if(boot==='unlocked' && firmware==='exact' && build && android){
+  status='PRASYARAT AWAL TERPENUHI — WAJIB VERIFIKASI';
+  advice='Bootloader dilaporkan terbuka dan berkas firmware dinyatakan cocok. Teknisi tetap harus memeriksa checksum, varian, sumber firmware, dan panduan resmi sebelum tindakan.';
+ } else if(boot==='unlocked'){
+  status='BOOTLOADER TERBUKA — BERKAS BELUM TERVERIFIKASI';
+  advice='Jangan patch atau flash dulu. Pastikan boot image berasal dari firmware yang sama persis dengan build, wilayah, dan varian perangkat.';
+ }
+ if(!android)findings.push('Versi Android belum diisi.');
+ if(!build)findings.push('Nomor build/firmware belum diisi.');
+ if(!region)findings.push('Wilayah/varian belum diisi.');
+ if(firmware==='different')findings.push('Berkas firmware berbeda: jangan gunakan untuk perangkat ini.');
+ if(firmware==='none')findings.push('Boot image yang sesuai belum tersedia.');
+ if(firmware==='')findings.push('Kecocokan boot image belum diketahui.');
+ if(brand==='Huawei')findings.push('Dukungan unlock/root dapat sangat terbatas pada sebagian model; wajib cek kebijakan resmi dan dokumentasi model spesifik.');
+ const lines=[
+  'HASIL ANALISIS ROOT MASTER TOOLS v1.6',
+  'Status: '+status,
+  'Merek: '+brand,
+  'Model/kode model: '+model,
+  'Android: '+(android||'Belum diisi'),
+  'Build/firmware: '+(build||'Belum diisi'),
+  'Wilayah/varian: '+(region||'Belum diisi'),
+  'Bootloader: '+(boot==='locked'?'Terkunci':boot==='unlocked'?'Sudah terbuka':'Tidak diketahui'),
+  'Kecocokan firmware: '+(firmware==='exact'?'Dinyatakan cocok persis':firmware==='different'?'Berbeda':firmware==='none'?'Belum tersedia':'Belum diketahui'),
+  'Izin pemilik: '+(consent==='yes'?'Ada':'Belum ada'),
+  '',
+  'Penilaian: '+advice,
+  findings.length?'Catatan tambahan:':'',
+  ...findings.map(x=>'• '+x),
+  '',
+  'PENTING: Hasil ini bukan bukti kompatibilitas root, bukan instruksi flash, dan bukan jaminan berhasil. Verifikasi sumber resmi produsen dan dokumentasi teknis untuk kode model serta build yang tepat.'
+ ].filter(Boolean);
+ latestRootAnalysis=lines.join('\n');
+ out.innerHTML='<b>'+escapeHtml(status)+'</b><br><br>'+escapeHtml(advice)+'<br><br>'+(findings.length?'<b>Yang masih perlu diperiksa:</b><br>'+findings.map(x=>'• '+escapeHtml(x)).join('<br>'):'Tidak ada kolom tambahan yang terdeteksi kosong.')+'<br><br><b>Perangkat:</b> '+escapeHtml(brand+' '+model)+'<br><b>Android/build:</b> '+escapeHtml((android||'Belum diisi')+' / '+(build||'Belum diisi'));
+}
+function copyRootAnalysis(){
+ if(!latestRootAnalysis){alert('Jalankan analisis terlebih dahulu.');return;}
+ if(navigator.clipboard?.writeText){
+  navigator.clipboard.writeText(latestRootAnalysis).then(()=>alert('Hasil analisis disalin.')).catch(()=>prompt('Salin hasil analisis ini:',latestRootAnalysis));
+ }else{prompt('Salin hasil analisis ini:',latestRootAnalysis);}
 }
 
 document.addEventListener('DOMContentLoaded',()=>{showHistory();renderCustomers();refreshDashboard();});
