@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071b17">
-<title>ROOT MASTER TOOLS v1.4</title>
+<title>ROOT MASTER TOOLS v1.5</title>
 <style>
 :root{--bg:#07110f;--panel:#10221d;--panel2:#142b24;--line:#25483b;--green:#38d996;--mint:#b9f5dc;--muted:#9bb5aa;--white:#f4fff9;--amber:#ffd27a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#123b2c 0,#07110f 42%);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -15,12 +15,33 @@ main{max-width:980px;margin:auto;padding:20px 16px 48px}.hero{padding:24px;borde
 .customer-row{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#0a1813}
 .customer-row .meta{color:var(--muted);font-size:12px;margin:4px 0 9px}
 .searchbox{margin:10px 0 14px}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+.stat-box{background:#081510;border:1px solid var(--line);border-radius:13px;padding:14px}
+.stat-box small{display:block;color:var(--muted);font-size:12px}
+.stat-box strong{display:block;color:var(--green);font-size:27px;margin-top:4px}
+.recent-row{padding:10px 0;border-bottom:1px solid var(--line);color:var(--white)}
+.recent-row:last-child{border-bottom:0}
 </style>
 </head>
 <body>
 <header><div class="wrap brand"><div class="logo">R</div><div><h1>ROOT MASTER TOOLS</h1><small>Android service companion</small></div></div></header>
 <main>
 <section class="hero"><div class="eyebrow">DEVICE SUPPORT CENTER</div><h2>Kenali perangkat sebelum melakukan root.</h2><p>Panel pemeriksaan awal, catatan pelanggan, dan panduan teknisi. Pilih tindakan berdasarkan model perangkat dan dokumentasi resmi.</p><div style="margin-top:14px"><span class="tag">Android</span><span class="tag">Bootloader</span><span class="tag">Magisk guide</span><span class="tag">Admin-ready</span></div></section>
+
+<section class="card no-print" id="adminDashboard">
+ <div class="icon">📊</div><h3>Dashboard Admin</h3>
+ <p>Ringkasan otomatis dari catatan yang tersimpan di browser ini.</p>
+ <div class="stats-grid">
+  <div class="stat-box"><small>Total pelanggan</small><strong id="statCustomers">0</strong></div>
+  <div class="stat-box"><small>Total pemeriksaan</small><strong id="statReports">0</strong></div>
+  <div class="stat-box"><small>Pemeriksaan hari ini</small><strong id="statToday">0</strong></div>
+ </div>
+ <h3 style="margin-top:18px">Laporan terbaru</h3>
+ <div id="recentReports" class="hint">Belum ada laporan.</div>
+ <button class="btn secondary" type="button" onclick="document.getElementById('customerDatabase').scrollIntoView({behavior:'smooth'})">Buka database pelanggan</button>
+ <button class="btn secondary" type="button" onclick="exportCustomersCSV()">Ekspor CSV</button>
+</section>
 <div class="grid">
 <section class="card"><div class="icon">📱</div><h3>Pemeriksaan perangkat</h3><p>Tekan tombol untuk membaca informasi yang diizinkan browser. Jika model tidak tersedia, isi manual dari Pengaturan HP.</p>
 <button class="btn secondary" type="button" onclick="detectDevice()">Deteksi info HP ini</button>
@@ -51,7 +72,7 @@ main{max-width:980px;margin:auto;padding:20px 16px 48px}.hero{padding:24px;borde
 </section>
 <section class="card"><div class="icon">🧰</div><h3>Checklist sebelum menerima pelanggan</h3><label><input type="checkbox" class="check"> Pemilik menyetujui pemeriksaan dan memahami risikonya.</label><label><input type="checkbox" class="check"> Model lengkap dan kode model sudah dicatat.</label><label><input type="checkbox" class="check"> Cadangan data sudah dibuat dan diuji.</label><label><input type="checkbox" class="check"> Panduan serta firmware cocok dengan varian perangkat.</label><label><input type="checkbox" class="check"> Pelanggan mengetahui kemungkinan kehilangan data/garansi.</label></section>
 <div class="notice"><b>Batas kemampuan versi awal:</b> halaman ini adalah dashboard pencatatan dan panduan. Website yang dibuka di HP tidak dapat menjalankan ADB/Fastboot, membuka bootloader, atau memasang Magisk sendiri. Proses teknis memerlukan perangkat/komputer pendamping dan tindakan langsung pemilik HP.</div>
-<footer>ROOT MASTER TOOLS • Versi 1.4 • Gunakan hanya pada perangkat milik sendiri atau dengan izin pemilik.</footer>
+<footer>ROOT MASTER TOOLS • Versi 1.5 • Gunakan hanya pada perangkat milik sendiri atau dengan izin pemilik.</footer>
 </main>
 <script>
 async function detectDevice(){
@@ -90,7 +111,7 @@ function checkDevice(){
  try{localStorage.setItem('rmt_device_reports',JSON.stringify(rows.slice(0,200)));}
  catch(e){document.getElementById('deviceResult').textContent='Penyimpanan browser penuh atau tidak tersedia. Ekspor/cetak laporan sebelum meninggalkan halaman.';return;}
  document.getElementById('deviceResult').innerHTML=renderReport(data);
- showHistory();renderCustomers();
+ showHistory();renderCustomers();refreshDashboard();
 }
 function printData(data){if(!data){alert('Belum ada laporan. Simpan hasil pemeriksaan terlebih dahulu.');return;}currentReport=data;document.getElementById('deviceResult').innerHTML=renderReport(data);window.print();}
 function printCurrent(){printData(currentReport)}
@@ -154,7 +175,7 @@ function editCustomer(encodedId){
  if(!saveCustomers(rows))return;
  const history=getHistory().map(r=>r.customerId===id?{...r,customer:c.name,contact:c.contact}:r);
  try{localStorage.setItem('rmt_device_reports',JSON.stringify(history));}catch(e){}
- renderCustomers();showHistory();
+ renderCustomers();showHistory();refreshDashboard();
 }
 function deleteCustomer(encodedId){
  const id=decodeURIComponent(encodedId), rows=getCustomers(), c=rows.find(x=>x.id===id);if(!c)return;
@@ -162,7 +183,7 @@ function deleteCustomer(encodedId){
  saveCustomers(rows.filter(x=>x.id!==id));
  const history=getHistory().map(r=>r.customerId===id?({...r,customerId:''}):r);
  try{localStorage.setItem('rmt_device_reports',JSON.stringify(history));}catch(e){}
- renderCustomers();showHistory();
+ renderCustomers();showHistory();refreshDashboard();
 }
 function csvCell(value){return '"'+String(value??'').replace(/"/g,'""')+'"';}
 function exportCustomersCSV(){
@@ -176,7 +197,30 @@ function exportCustomersCSV(){
  a.href=url;a.download='database-pelanggan-root-master-tools.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
 
-document.addEventListener('DOMContentLoaded',()=>{showHistory();renderCustomers();});
+
+function parseLocalDate(dateText){
+ const d=new Date(dateText);
+ if(!Number.isNaN(d.getTime()))return d;
+ return null;
+}
+function refreshDashboard(){
+ const customers=getCustomers(), reports=getHistory();
+ const today=new Date();
+ const isToday=r=>{
+  const d=parseLocalDate(r.date);
+  return d && d.getDate()===today.getDate() && d.getMonth()===today.getMonth() && d.getFullYear()===today.getFullYear();
+ };
+ const el=id=>document.getElementById(id);
+ if(el('statCustomers'))el('statCustomers').textContent=customers.length;
+ if(el('statReports'))el('statReports').textContent=reports.length;
+ if(el('statToday'))el('statToday').textContent=reports.filter(isToday).length;
+ const recent=el('recentReports');
+ if(!recent)return;
+ if(!reports.length){recent.textContent='Belum ada laporan pemeriksaan.';return;}
+ recent.innerHTML=reports.slice(0,5).map(r=>`<div class="recent-row"><b>${escapeHtml(r.customer||'Tanpa nama pelanggan')}</b><br>${escapeHtml(r.brand)} ${escapeHtml(r.model)}<br><small>${escapeHtml(r.date)} • ${escapeHtml(r.status||'Perlu verifikasi teknisi')}</small></div>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded',()=>{showHistory();renderCustomers();refreshDashboard();});
 
 </script>
 </body></html>
