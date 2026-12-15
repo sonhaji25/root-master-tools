@@ -18,7 +18,10 @@ main{max-width:980px;margin:auto;padding:20px 16px 48px}.hero{padding:24px;borde
 <main>
 <section class="hero"><div class="eyebrow">DEVICE SUPPORT CENTER</div><h2>Kenali perangkat sebelum melakukan root.</h2><p>Panel pemeriksaan awal, catatan pelanggan, dan panduan teknisi. Pilih tindakan berdasarkan model perangkat dan dokumentasi resmi.</p><div style="margin-top:14px"><span class="tag">Android</span><span class="tag">Bootloader</span><span class="tag">Magisk guide</span><span class="tag">Admin-ready</span></div></section>
 <div class="grid">
-<section class="card"><div class="icon">📱</div><h3>Data perangkat</h3><p>Isi informasi yang terlihat di Pengaturan HP pelanggan.</p>
+<section class="card"><div class="icon">📱</div><h3>Pemeriksaan perangkat</h3><p>Tekan tombol untuk membaca informasi yang diizinkan browser. Jika model tidak tersedia, isi manual dari Pengaturan HP.</p>
+<button class="btn secondary" type="button" onclick="detectDevice()">Deteksi info HP ini</button>
+<div id="autoResult" class="result" aria-live="polite">Belum diperiksa. Browser mungkin tidak mengungkap merek atau model perangkat.</div>
+<p>Lengkapi data perangkat untuk catatan teknisi:</p>
 <div class="formgrid"><div><label for="brand">Merek</label><select id="brand"><option value="">Pilih merek</option><option>Samsung</option><option>Xiaomi</option><option>Redmi</option><option>POCO</option><option>OPPO</option><option>vivo</option><option> realme</option><option>Infinix</option><option>TECNO</option><option>Motorola</option><option>Google Pixel</option><option>Lainnya</option></select></div>
 <div><label for="model">Model lengkap</label><input id="model" placeholder="Contoh: Redmi Note ..."></div>
 <div><label for="android">Versi Android</label><input id="android" placeholder="Contoh: Android 14"></div>
@@ -34,6 +37,25 @@ main{max-width:980px;margin:auto;padding:20px 16px 48px}.hero{padding:24px;borde
 <footer>ROOT MASTER TOOLS • Versi awal 1.0 • Gunakan hanya pada perangkat milik sendiri atau dengan izin pemilik.</footer>
 </main>
 <script>
+async function detectDevice(){
+ const box=document.getElementById('autoResult');
+ const ua=navigator.userAgent||'Tidak tersedia';
+ const platform=navigator.userAgentData?.platform||navigator.platform||'Tidak tersedia';
+ const mobile=navigator.userAgentData?.mobile;
+ let model='Tidak diungkap browser';
+ let platformVersion='Tidak tersedia';
+ let architecture='Tidak tersedia';
+ try{
+   if(navigator.userAgentData?.getHighEntropyValues){
+     const info=await navigator.userAgentData.getHighEntropyValues(['model','platformVersion','architecture']);
+     if(info.model) model=info.model;
+     if(info.platformVersion) platformVersion=info.platformVersion;
+     if(info.architecture) architecture=info.architecture;
+   }
+ }catch(e){}
+ const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ box.innerHTML='<b>Informasi yang berhasil dibaca</b><br>Platform: '+safe(platform)+'<br>Model: '+safe(model)+'<br>Versi platform: '+safe(platformVersion)+'<br>Arsitektur: '+safe(architecture)+'<br>Perangkat seluler: '+(mobile===undefined?'Tidak diketahui':(mobile?'Ya':'Tidak'))+'<br><br><span style="color:#ffd27a">Catatan: informasi browser bukan bukti status bootloader atau kompatibilitas root. Verifikasi model/kode model melalui Pengaturan HP.</span>';
+}
 function checkDevice(){
  const brand=document.getElementById('brand').value, model=document.getElementById('model').value.trim(), android=document.getElementById('android').value.trim(), region=document.getElementById('region').value.trim(), boot=document.getElementById('boot').value;
  if(!brand||!model){document.getElementById('deviceResult').textContent='Mohon isi merek dan model lengkap terlebih dahulu.';return;}
