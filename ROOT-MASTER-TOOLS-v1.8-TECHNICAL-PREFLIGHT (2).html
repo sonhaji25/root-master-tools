@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b17">
+<title>ROOT MASTER TOOLS v1.8 - TECHNICAL PREFLIGHT</title>
+<style>
+:root{--bg:#07110f;--panel:#10221d;--panel2:#142b24;--line:#25483b;--green:#38d996;--mint:#b9f5dc;--muted:#9bb5aa;--white:#f4fff9;--amber:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#123b2c 0,#07110f 42%);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:24px 18px 18px;border-bottom:1px solid var(--line);background:#07110fdd;position:sticky;top:0;backdrop-filter:blur(12px);z-index:2}
+.wrap{max-width:980px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#35d993,#0c7651);display:grid;place-items:center;color:#052218;font-weight:900;font-size:21px}.brand h1{font-size:18px;line-height:1.15;margin:0;letter-spacing:.5px}.brand small{color:var(--mint)}
+main{max-width:980px;margin:auto;padding:20px 16px 48px}.hero{padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#123328,#0c1d18);margin-bottom:18px}.eyebrow{color:var(--green);font-weight:800;font-size:12px;letter-spacing:1.5px}.hero h2{font-size:27px;line-height:1.15;margin:8px 0}.hero p{color:var(--muted);margin:8px 0 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px}.card h3{margin:0 0 7px;font-size:17px}.card p,.hint{color:var(--muted);font-size:13px}.icon{font-size:24px;margin-bottom:8px}.btn{display:inline-block;border:0;border-radius:12px;padding:12px 16px;background:var(--green);color:#052218;font-weight:800;text-decoration:none;cursor:pointer}.btn.secondary{background:#1d3b30;color:var(--mint);border:1px solid var(--line)}label{display:block;color:var(--mint);font-size:13px;margin:12px 0 5px}input,select{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#081510;color:var(--white);font:inherit}input:focus,select:focus{outline:2px solid var(--green)}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.result{padding:12px;border-radius:12px;background:#0a1813;border:1px solid var(--line);margin-top:12px;color:var(--mint)}.notice{border-left:4px solid var(--amber);background:#2b2415;color:#ffe7b6;padding:13px;border-radius:10px;font-size:13px;margin:16px 0}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--mint);font-size:11px;margin:3px}.steps{padding-left:20px;color:var(--muted)}.steps li{margin:8px 0}.history-item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#0a1813}.history-item small{color:var(--muted)}.print-only{display:none}@media print{body{background:#fff;color:#111}header,.no-print,button{display:none!important}main{max-width:none;padding:0}.card,.hero{background:#fff;color:#111;border:1px solid #bbb;break-inside:avoid}.card p,.hint,.hero p,footer{color:#333}.result,.history-item{background:#fff;color:#111;border:1px solid #aaa}.print-only{display:block}}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+
+.customer-row{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#0a1813}
+.customer-row .meta{color:var(--muted);font-size:12px;margin:4px 0 9px}
+.searchbox{margin:10px 0 14px}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+.stat-box{background:#081510;border:1px solid var(--line);border-radius:13px;padding:14px}
+.stat-box small{display:block;color:var(--muted);font-size:12px}
+.stat-box strong{display:block;color:var(--green);font-size:27px;margin-top:4px}
+.recent-row{padding:10px 0;border-bottom:1px solid var(--line);color:var(--white)}
+.recent-row:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<header><div class="wrap brand"><div class="logo">R</div><div><h1>ROOT MASTER TOOLS</h1><small>Android service companion</small></div></div></header>
+<main>
+<section class="hero"><div class="eyebrow">DEVICE SUPPORT CENTER</div><h2>Kenali perangkat sebelum melakukan root.</h2><p>Panel pemeriksaan awal, catatan pelanggan, dan panduan teknisi. Pilih tindakan berdasarkan model perangkat dan dokumentasi resmi.</p><div style="margin-top:14px"><span class="tag">Android</span><span class="tag">Bootloader</span><span class="tag">Magisk guide</span><span class="tag">Admin-ready</span></div></section>
+
+<section class="card no-print" id="adminDashboard">
+ <div class="icon">📊</div><h3>Dashboard Admin</h3>
+ <p>Ringkasan otomatis dari catatan yang tersimpan di browser ini.</p>
+ <div class="stats-grid">
+  <div class="stat-box"><small>Total pelanggan</small><strong id="statCustomers">0</strong></div>
+  <div class="stat-box"><small>Total pemeriksaan</small><strong id="statReports">0</strong></div>
+  <div class="stat-box"><small>Pemeriksaan hari ini</small><strong id="statToday">0</strong></div>
+ </div>
+ <h3 style="margin-top:18px">Laporan terbaru</h3>
+ <div id="recentReports" class="hint">Belum ada laporan.</div>
+ <button class="btn secondary" type="button" onclick="document.getElementById('customerDatabase').scrollIntoView({behavior:'smooth'})">Buka database pelanggan</button>
+ <button class="btn secondary" type="button" onclick="exportCustomersCSV()">Ekspor CSV</button>
+</section>
+<div class="grid">
+<section class="card"><div class="icon">📱</div><h3>Pemeriksaan perangkat</h3><p>Tekan tombol untuk membaca informasi yang diizinkan browser. Jika model tidak tersedia, isi manual dari Pengaturan HP.</p>
+<button class="btn secondary" type="button" onclick="detectDevice()">Deteksi info HP ini</button>
+<div id="autoResult" class="result" aria-live="polite">Belum diperiksa. Browser mungkin tidak mengungkap merek atau model perangkat.</div>
+<p>Lengkapi data perangkat untuk catatan teknisi:</p>
+<div class="formgrid"><div><label for="brand">Merek</label><select id="brand"><option value="">Pilih merek</option><option>Samsung</option><option>Xiaomi</option><option>Redmi</option><option>POCO</option><option>OPPO</option><option>vivo</option><option> realme</option><option>Infinix</option><option>TECNO</option><option>Motorola</option><option>Google Pixel</option><option>Lainnya</option></select></div>
+<div><label for="model">Model lengkap</label><input id="model" placeholder="Contoh: Redmi Note ..."></div>
+<div><label for="android">Versi Android</label><input id="android" placeholder="Contoh: Android 14"></div>
+<div><label for="region">Wilayah/varian</label><input id="region" placeholder="Global / Indonesia / lainnya"></div></div>
+<div class="formgrid"><div><label for="customer">Nama pelanggan (opsional)</label><input id="customer" autocomplete="name" placeholder="Nama pelanggan"></div><div><label for="contact">Kontak pelanggan (opsional)</label><input id="contact" autocomplete="off" placeholder="Nomor kontak, jika diperlukan"></div></div>
+<label for="boot">Status bootloader (diketahui pengguna)</label><select id="boot"><option>Belum diperiksa</option><option>Terkunci</option><option>Sudah terbuka</option><option>Tidak tahu</option></select>
+<p class="hint">Jangan masukkan kata sandi, IMEI, nomor identitas, atau data rahasia pelanggan. Catatan tersimpan hanya di browser/perangkat ini.</p>
+<button class="btn" style="margin-top:14px" onclick="checkDevice()">Simpan hasil pemeriksaan</button> <button class="btn secondary" type="button" onclick="printCurrent()">Cetak laporan</button> <button class="btn secondary" type="button" onclick="downloadCurrentPDF()">Simpan sebagai PDF</button><div id="deviceResult" class="result" aria-live="polite">Belum ada pemeriksaan.</div></section>
+<section class="card"><div class="icon">🧭</div><h3>Alur layanan aman</h3><ol class="steps"><li>Konfirmasi pemilik dan izin tertulis.</li><li>Catat model lengkap, kode model, wilayah, dan versi sistem.</li><li>Cadangkan data sebelum tindakan apa pun.</li><li>Periksa kebijakan resmi produsen tentang unlock bootloader.</li><li>Jangan lanjut jika file firmware atau panduan tidak cocok persis.</li></ol></section>
+<section class="card"><div class="icon">🔓</div><h3>Pemeriksaan bootloader</h3><p>Tools web ini tidak dapat membaca status bootloader secara langsung dari browser. Status harus dikonfirmasi oleh pemilik perangkat melalui menu atau prosedur resmi perangkat.</p><div class="notice">Membuka bootloader sering menghapus seluruh data dan dapat memengaruhi garansi, keamanan, serta aplikasi perbankan.</div></section>
+<section class="card"><div class="icon">🛡️</div><h3>Kompatibilitas root</h3><p>Status awal selalu <b>Perlu verifikasi teknisi</b>. Jangan menjanjikan root berhasil sebelum memastikan varian perangkat, firmware, metode resmi, dan ketersediaan berkas yang tepat.</p><span class="tag">Tidak melakukan root otomatis</span><span class="tag">Tidak melewati kunci keamanan</span></section>
+</div>
+
+<section class="card" id="rootEngine">
+ <div class="icon">⚙️</div><h3>ROOT ENGINE v1.8 — Analisis Kesiapan Root</h3>
+ <p>Mesin analisis awal untuk berbagai merek Android. Hasilnya adalah penyaringan teknis, bukan jaminan perangkat kompatibel atau root berhasil.</p>
+ <div class="formgrid">
+  <div><label for="engineBrand">Merek perangkat</label>
+   <select id="engineBrand">
+    <option value="">Pilih merek</option>
+    <option>Samsung</option><option>Xiaomi</option><option>Redmi</option><option>POCO</option>
+    <option>OPPO</option><option>vivo</option><option>realme</option><option>Infinix</option>
+    <option>TECNO</option><option>Motorola</option><option>Google Pixel</option><option>ASUS</option>
+    <option>OnePlus</option><option>Nokia</option><option>Sony</option><option>Huawei</option><option>Lainnya</option>
+   </select>
+  </div>
+  <div><label for="engineModel">Model lengkap / kode model</label><input id="engineModel" placeholder="Contoh: 25078RA3EY"></div>
+  <div><label for="engineAndroid">Versi Android</label><input id="engineAndroid" placeholder="Contoh: Android 16"></div>
+  <div><label for="engineBuild">Nomor build / versi firmware</label><input id="engineBuild" placeholder="Isi dari Tentang ponsel"></div>
+  <div><label for="engineRegion">Wilayah / varian</label><input id="engineRegion" placeholder="Indonesia / Global / operator"></div>
+  <div><label for="engineBoot">Status bootloader</label>
+   <select id="engineBoot"><option value="">Pilih status</option><option value="locked">Terkunci</option><option value="unlocked">Sudah terbuka</option><option value="unknown">Tidak tahu / belum diperiksa</option></select>
+  </div>
+  <div><label for="engineFirmware">Firmware/boot image yang tersedia</label>
+   <select id="engineFirmware"><option value="">Belum diketahui</option><option value="exact">Sudah ada dan cocok persis dengan build perangkat</option><option value="different">Ada, tetapi build/varian berbeda</option><option value="none">Belum ada</option></select>
+  </div>
+  <div><label for="engineConsent">Izin pemilik perangkat</label>
+   <select id="engineConsent"><option value="">Pilih status izin</option><option value="yes">Ada izin pemilik</option><option value="no">Belum ada izin</option></select>
+  </div>
+ </div>
+ <button class="btn" type="button" style="margin-top:14px" onclick="analyzeRootReadiness()">Analisis kesiapan root</button>
+ <button class="btn secondary" type="button" onclick="copyRootAnalysis()">Salin hasil analisis</button>
+ <div id="rootEngineResult" class="result" aria-live="polite">Isi data perangkat lalu tekan Analisis kesiapan root.</div>
+ <p class="hint">Privasi: analisis berjalan di browser. Jangan masukkan IMEI, kata sandi, akun, atau kode rahasia. Data analisis tidak dikirim ke server dan tidak disimpan sebagai riwayat secara otomatis.</p>
+</section>
+
+<section class="card no-print" id="technicalPreflight">
+ <div class="icon">🧪</div><h3>TECHNICAL PREFLIGHT ENGINE v1.8</h3>
+ <p>Pemeriksaan prasyarat sebelum teknisi mempertimbangkan tindakan lanjutan. Mesin membandingkan data dengan catatan kompatibilitas lokal dan tidak menjalankan ADB, Fastboot, unlock, patch, atau flash.</p>
+ <div class="formgrid">
+  <div><label for="preBrand">Merek</label><input id="preBrand" placeholder="Contoh: Xiaomi"></div>
+  <div><label for="preModel">Kode model persis</label><input id="preModel" placeholder="Contoh: 25078RA3EY"></div>
+  <div><label for="preAndroid">Versi Android</label><input id="preAndroid" placeholder="Contoh: Android 16"></div>
+  <div><label for="preBuild">Nomor build / firmware persis</label><input id="preBuild" placeholder="Salin dari Tentang ponsel"></div>
+  <div><label for="preRegion">Wilayah / varian persis</label><input id="preRegion" placeholder="Contoh: Indonesia"></div>
+  <div><label for="preBoot">Status bootloader</label><select id="preBoot"><option value="">Pilih status</option><option value="locked">Terkunci</option><option value="unlocked">Sudah terbuka (dikonfirmasi)</option><option value="unknown">Belum diketahui</option></select></div>
+  <div><label for="preConsent">Persetujuan pemilik</label><select id="preConsent"><option value="">Pilih status</option><option value="yes">Ada, untuk pemeriksaan ini</option><option value="no">Belum ada</option></select></div>
+  <div><label for="preBackup">Cadangan data</label><select id="preBackup"><option value="">Belum dikonfirmasi</option><option value="yes">Sudah dicadangkan dan diuji</option><option value="no">Belum dicadangkan</option></select></div>
+  <div><label for="preSource">Dokumentasi resmi model ini</label><select id="preSource"><option value="">Belum diperiksa</option><option value="yes">Sudah diperiksa dan sesuai model/region</option><option value="no">Belum ada / tidak sesuai</option></select></div>
+  <div><label for="preChecksum">Checksum berkas firmware</label><select id="preChecksum"><option value="">Belum diperiksa</option><option value="yes">Sudah diverifikasi dari sumber tepercaya</option><option value="no">Belum diverifikasi / tidak cocok</option></select></div>
+ </div>
+ <button class="btn" type="button" style="margin-top:14px" onclick="runTechnicalPreflight()">Jalankan pemeriksaan teknis</button>
+ <button class="btn secondary" type="button" onclick="copyPreflightReport()">Salin laporan teknis</button>
+ <div id="preflightResult" class="result" aria-live="polite">Lengkapi data lalu jalankan pemeriksaan teknis.</div>
+ <p class="hint">Pencocokan database hanya memakai catatan yang tersimpan di browser ini. Data yang tidak ditemukan atau belum diverifikasi tidak boleh dianggap kompatibel. Jangan masukkan IMEI, kata sandi, atau kredensial.</p>
+</section>
+
+<section class="card no-print"><div class="icon">🗂️</div><h3>Riwayat pemeriksaan di perangkat ini</h3><p>Riwayat ini hanya tersimpan pada browser HP yang digunakan, bukan dikirim ke server.</p><div id="historyList">Belum ada catatan tersimpan.</div><button class="btn secondary" type="button" onclick="clearHistory()">Hapus semua riwayat lokal</button></section>
+
+
+<section class="card no-print" id="compatDatabase">
+ <div class="icon">🗃️</div><h3>DEVICE COMPATIBILITY DATABASE v1.8</h3>
+ <p>Database referensi teknisi untuk semua merek Android. Catatan baru berstatus <b>Belum diverifikasi</b> sampai sumber resmi dan kecocokan varian diperiksa.</p>
+ <input class="searchbox" id="compatSearch" type="search" placeholder="Cari merek, model, kode model, Android..." oninput="renderCompatDatabase()" aria-label="Cari kompatibilitas perangkat">
+ <div class="formgrid">
+  <div><label for="compatBrand">Merek</label><input id="compatBrand" placeholder="Contoh: Xiaomi / Samsung"></div>
+  <div><label for="compatModel">Model dan kode model</label><input id="compatModel" placeholder="Masukkan kode model lengkap"></div>
+  <div><label for="compatAndroid">Versi Android / build</label><input id="compatAndroid" placeholder="Versi Android dan build"></div>
+  <div><label for="compatRegion">Wilayah / varian</label><input id="compatRegion" placeholder="Indonesia / Global / operator"></div>
+  <div><label for="compatUnlock">Dukungan unlock bootloader</label>
+   <select id="compatUnlock"><option value="unknown">Belum diverifikasi</option><option value="yes">Ada dokumentasi resmi</option><option value="no">Tidak tersedia menurut sumber resmi</option><option value="conditional">Bersyarat / terbatas</option></select>
+  </div>
+  <div><label for="compatRoot">Status metode root</label>
+   <select id="compatRoot"><option value="unknown">Belum diverifikasi</option><option value="documented">Ada dokumentasi spesifik model</option><option value="notdocumented">Belum ditemukan dokumentasi spesifik</option><option value="unsupported">Tidak didukung / tidak diketahui aman</option></select>
+  </div>
+  <div><label for="compatFirmware">Kecocokan firmware / boot image</label>
+   <select id="compatFirmware"><option value="unknown">Belum diperiksa</option><option value="exact">Sudah dicocokkan dengan build persis</option><option value="mismatch">Tidak cocok</option><option value="unavailable">Berkas belum tersedia</option></select>
+  </div>
+  <div><label for="compatReviewed">Tanggal verifikasi</label><input id="compatReviewed" type="date"></div>
+ </div>
+ <label for="compatSource">Tautan sumber resmi / dokumentasi</label>
+ <input id="compatSource" type="url" placeholder="https://... (halaman produsen atau dokumentasi teknis terpercaya)">
+ <label for="compatNotes">Catatan teknisi</label>
+ <input id="compatNotes" placeholder="Catat batasan, syarat, atau catatan varian">
+ <button class="btn" type="button" style="margin-top:14px" onclick="saveCompatRecord()">Simpan data perangkat</button>
+ <button class="btn secondary" type="button" onclick="resetCompatForm()">Bersihkan formulir</button>
+ <button class="btn secondary" type="button" onclick="exportCompatCSV()">Ekspor CSV</button>
+ <div id="compatMessage" class="result" aria-live="polite">Belum ada catatan kompatibilitas. Tambahkan data setelah memeriksa sumber.</div>
+ <div id="compatList"></div>
+ <p class="hint">Database disimpan lokal di browser ini (localStorage), bukan database online bersama. Jangan menandai “terverifikasi” tanpa bukti untuk kode model, wilayah, dan build yang tepat. Jangan menyimpan IMEI atau kredensial.</p>
+</section>
+
+<section class="card no-print" id="customerDatabase">
+ <div class="icon">👥</div><h3>Database pelanggan</h3>
+ <p>Data pelanggan dikumpulkan dari laporan pemeriksaan yang tersimpan di browser ini. Anda dapat mencari, mengubah, menghapus data pelanggan, dan mengekspor daftar ke CSV.</p>
+ <input class="searchbox" id="customerSearch" type="search" placeholder="Cari nama atau nomor HP..." oninput="renderCustomers()" aria-label="Cari pelanggan">
+ <div id="customerCount" class="hint">Memuat database...</div>
+ <div id="customerList">Belum ada data pelanggan.</div>
+ <button class="btn secondary" type="button" onclick="exportCustomersCSV()">Ekspor database CSV</button>
+ <p class="hint">Catatan: database ini hanya berada di browser/perangkat ini. Ekspor CSV secara berkala sebagai cadangan. Hindari menyimpan data rahasia pelanggan.</p>
+</section>
+<section class="card"><div class="icon">🧰</div><h3>Checklist sebelum menerima pelanggan</h3><label><input type="checkbox" class="check"> Pemilik menyetujui pemeriksaan dan memahami risikonya.</label><label><input type="checkbox" class="check"> Model lengkap dan kode model sudah dicatat.</label><label><input type="checkbox" class="check"> Cadangan data sudah dibuat dan diuji.</label><label><input type="checkbox" class="check"> Panduan serta firmware cocok dengan varian perangkat.</label><label><input type="checkbox" class="check"> Pelanggan mengetahui kemungkinan kehilangan data/garansi.</label></section>
+<div class="notice"><b>Batas kemampuan versi awal:</b> halaman ini adalah dashboard pencatatan dan panduan. Website yang dibuka di HP tidak dapat menjalankan ADB/Fastboot, membuka bootloader, atau memasang Magisk sendiri. Proses teknis memerlukan perangkat/komputer pendamping dan tindakan langsung pemilik HP.</div>
+<footer>ROOT MASTER TOOLS • Versi 1.8 • Gunakan hanya pada perangkat milik sendiri atau dengan izin pemilik.</footer>
+</main>
+<script>
+async function detectDevice(){
+ const box=document.getElementById('autoResult');
+ const ua=navigator.userAgent||'Tidak tersedia';
+ const platform=navigator.userAgentData?.platform||navigator.platform||'Tidak tersedia';
+ const mobile=navigator.userAgentData?.mobile;
+ let model='Tidak diungkap browser';
+ let platformVersion='Tidak tersedia';
+ let architecture='Tidak tersedia';
+ try{
+   if(navigator.userAgentData?.getHighEntropyValues){
+     const info=await navigator.userAgentData.getHighEntropyValues(['model','platformVersion','architecture']);
+     if(info.model) model=info.model;
+     if(info.platformVersion) platformVersion=info.platformVersion;
+     if(info.architecture) architecture=info.architecture;
+   }
+ }catch(e){}
+ const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ box.innerHTML='<b>Informasi yang berhasil dibaca</b><br>Platform: '+safe(platform)+'<br>Model: '+safe(model)+'<br>Versi platform: '+safe(platformVersion)+'<br>Arsitektur: '+safe(architecture)+'<br>Perangkat seluler: '+(mobile===undefined?'Tidak diketahui':(mobile?'Ya':'Tidak'))+'<br><br><span style="color:#ffd27a">Catatan: informasi browser bukan bukti status bootloader atau kompatibilitas root. Verifikasi model/kode model melalui Pengaturan HP.</span>';
+}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+let currentReport=null;
+function getHistory(){try{return JSON.parse(localStorage.getItem('rmt_device_reports')||'[]')}catch(e){return []}}
+function showHistory(){const box=document.getElementById('historyList');const rows=getHistory();if(!rows.length){box.textContent='Belum ada catatan tersimpan.';return;}box.innerHTML=rows.map((r,i)=>`<div class="history-item"><b>${escapeHtml(r.model)}</b><br><small>${escapeHtml(r.date)} • ${escapeHtml(r.customer||'Tanpa nama pelanggan')}</small><br>${escapeHtml(r.brand)} • Android ${escapeHtml(r.android)} • Bootloader: ${escapeHtml(r.boot)}<br><button class="btn secondary" type="button" onclick="printSaved(${i})">Cetak</button> <button class="btn secondary" type="button" onclick="downloadSavedPDF(${i})">Simpan PDF</button></div>`).join('');}
+function renderReport(d){return `<b>Laporan pemeriksaan ROOT MASTER TOOLS</b><br>Tanggal: ${escapeHtml(d.date)}<br>Nama pelanggan: ${escapeHtml(d.customer||'Tidak diisi')}<br>Kontak: ${escapeHtml(d.contact||'Tidak diisi')}<br>Merek: ${escapeHtml(d.brand)}<br>Model: ${escapeHtml(d.model)}<br>Android: ${escapeHtml(d.android)}<br>Wilayah/varian: ${escapeHtml(d.region)}<br>Bootloader: ${escapeHtml(d.boot)}<br><br><b>Kesimpulan:</b> Perlu verifikasi teknisi. Laporan ini bukan konfirmasi kompatibilitas root atau status perangkat secara otomatis.`;}
+function checkDevice(){
+ const brand=document.getElementById('brand').value, model=document.getElementById('model').value.trim(), android=document.getElementById('android').value.trim(), region=document.getElementById('region').value.trim(), boot=document.getElementById('boot').value;
+ if(!brand||!model){document.getElementById('deviceResult').textContent='Mohon isi merek dan model lengkap terlebih dahulu.';return;}
+ const customer=document.getElementById('customer').value.trim();
+ const contact=document.getElementById('contact').value.trim();
+ const customerId=(customer||contact)?getOrCreateCustomer(customer,contact):'';
+ const data={date:new Date().toLocaleString('id-ID'),customer,contact,customerId,brand,model,android:android||'Belum diisi',region:region||'Belum diisi',boot,status:'Perlu verifikasi teknisi'};
+ currentReport=data;
+ const rows=getHistory();rows.unshift(data);
+ try{localStorage.setItem('rmt_device_reports',JSON.stringify(rows.slice(0,200)));}
+ catch(e){document.getElementById('deviceResult').textContent='Penyimpanan browser penuh atau tidak tersedia. Ekspor/cetak laporan sebelum meninggalkan halaman.';return;}
+ document.getElementById('deviceResult').innerHTML=renderReport(data);
+ showHistory();renderCustomers();refreshDashboard();
+}
+function printData(data){if(!data){alert('Belum ada laporan. Simpan hasil pemeriksaan terlebih dahulu.');return;}currentReport=data;document.getElementById('deviceResult').innerHTML=renderReport(data);window.print();}
+function printCurrent(){printData(currentReport)}
+function printSaved(index){printData(getHistory()[index])}
+// Membuka dialog cetak Android/Chrome; pilih "Simpan sebagai PDF" untuk membuat berkas PDF.
+function downloadCurrentPDF(){if(!currentReport){alert("Simpan hasil pemeriksaan terlebih dahulu.");return;}printData(currentReport)}
+function downloadSavedPDF(index){const rows=getHistory();if(!rows[index]){alert("Laporan tidak ditemukan.");return;}printData(rows[index])}
+function clearHistory(){if(!confirm('Hapus seluruh riwayat yang tersimpan di browser ini?'))return;localStorage.removeItem('rmt_device_reports');showHistory();}
+
+function getCustomers(){
+ try{return JSON.parse(localStorage.getItem('rmt_customers')||'[]')}catch(e){return []}
+}
+function saveCustomers(rows){
+ try{localStorage.setItem('rmt_customers',JSON.stringify(rows));return true}catch(e){alert('Penyimpanan browser penuh. Ekspor database lalu kosongkan ruang.');return false}
+}
+function customerKey(name,contact){
+ const phone=String(contact||'').replace(/\D/g,'');
+ if(phone)return 'hp:'+phone;
+ return 'nama:'+String(name||'').trim().toLowerCase();
+}
+function getOrCreateCustomer(name,contact){
+ const rows=getCustomers(), key=customerKey(name,contact);
+ let found=rows.find(c=>c.key===key);
+ if(found){
+  if(name)found.name=name;
+  if(contact)found.contact=contact;
+  found.updatedAt=new Date().toISOString();
+  saveCustomers(rows);return found.id;
+ }
+ const id='C'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ rows.unshift({id,key,name:name||'Tanpa nama',contact:contact||'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
+ saveCustomers(rows);return id;
+}
+function customerReportCount(id){
+ return getHistory().filter(r=>r.customerId===id).length;
+}
+function renderCustomers(){
+ const box=document.getElementById('customerList');
+ if(!box)return;
+ const q=(document.getElementById('customerSearch')?.value||'').trim().toLowerCase();
+ const all=getCustomers();
+ const rows=all.filter(c=>(c.name||'').toLowerCase().includes(q)||(c.contact||'').toLowerCase().includes(q));
+ const count=document.getElementById('customerCount');
+ if(count)count.textContent=all.length+' pelanggan tersimpan • '+rows.length+' ditampilkan';
+ if(!rows.length){box.textContent=all.length?'Pelanggan tidak ditemukan.':'Belum ada pelanggan. Simpan pemeriksaan dengan mengisi nama atau kontak pelanggan.';return;}
+ box.innerHTML=rows.map(c=>`<div class="customer-row"><b>${escapeHtml(c.name)}</b><div class="meta">${escapeHtml(c.contact||'Kontak belum diisi')} • ${customerReportCount(c.id)} laporan</div><button class="btn secondary" type="button" onclick="viewCustomerReports('${encodeURIComponent(c.id)}')">Riwayat</button> <button class="btn secondary" type="button" onclick="editCustomer('${encodeURIComponent(c.id)}')">Edit</button> <button class="btn secondary" type="button" onclick="deleteCustomer('${encodeURIComponent(c.id)}')">Hapus</button></div>`).join('');
+}
+function viewCustomerReports(encodedId){
+ const id=decodeURIComponent(encodedId);
+ const c=getCustomers().find(x=>x.id===id);if(!c)return;
+ const rows=getHistory().filter(r=>r.customerId===id);
+ if(!rows.length){alert('Belum ada laporan yang terhubung dengan pelanggan ini.');return;}
+ const lines=rows.map(r=>`${r.date} — ${r.brand} ${r.model} — Android ${r.android} — Bootloader: ${r.boot}`).join('\n');
+ alert('RIWAYAT: '+c.name+'\n'+(c.contact||'')+'\n\n'+lines);
+}
+function editCustomer(encodedId){
+ const id=decodeURIComponent(encodedId), rows=getCustomers(), c=rows.find(x=>x.id===id);if(!c)return;
+ const name=prompt('Ubah nama pelanggan:',c.name);if(name===null)return;
+ const contact=prompt('Ubah nomor kontak:',c.contact||'');if(contact===null)return;
+ c.name=name.trim()||'Tanpa nama';c.contact=contact.trim();c.key=customerKey(c.name,c.contact);c.updatedAt=new Date().toISOString();
+ if(!saveCustomers(rows))return;
+ const history=getHistory().map(r=>r.customerId===id?{...r,customer:c.name,contact:c.contact}:r);
+ try{localStorage.setItem('rmt_device_reports',JSON.stringify(history));}catch(e){}
+ renderCustomers();showHistory();refreshDashboard();
+}
+function deleteCustomer(encodedId){
+ const id=decodeURIComponent(encodedId), rows=getCustomers(), c=rows.find(x=>x.id===id);if(!c)return;
+ if(!confirm('Hapus data pelanggan '+c.name+'? Riwayat pemeriksaan lama tetap disimpan, tetapi tidak lagi terhubung ke data pelanggan ini.'))return;
+ saveCustomers(rows.filter(x=>x.id!==id));
+ const history=getHistory().map(r=>r.customerId===id?({...r,customerId:''}):r);
+ try{localStorage.setItem('rmt_device_reports',JSON.stringify(history));}catch(e){}
+ renderCustomers();showHistory();refreshDashboard();
+}
+function csvCell(value){return '"'+String(value??'').replace(/"/g,'""')+'"';}
+function exportCustomersCSV(){
+ const customers=getCustomers();
+ if(!customers.length){alert('Belum ada data pelanggan untuk diekspor.');return;}
+ const rows=[['Nama pelanggan','Nomor kontak','Jumlah laporan','Tanggal dibuat']];
+ customers.forEach(c=>rows.push([c.name,c.contact,customerReportCount(c.id),c.createdAt||'']));
+ const csv='\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='database-pelanggan-root-master-tools.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+
+
+function parseLocalDate(dateText){
+ const d=new Date(dateText);
+ if(!Number.isNaN(d.getTime()))return d;
+ return null;
+}
+function refreshDashboard(){
+ const customers=getCustomers(), reports=getHistory();
+ const today=new Date();
+ const isToday=r=>{
+  const d=parseLocalDate(r.date);
+  return d && d.getDate()===today.getDate() && d.getMonth()===today.getMonth() && d.getFullYear()===today.getFullYear();
+ };
+ const el=id=>document.getElementById(id);
+ if(el('statCustomers'))el('statCustomers').textContent=customers.length;
+ if(el('statReports'))el('statReports').textContent=reports.length;
+ if(el('statToday'))el('statToday').textContent=reports.filter(isToday).length;
+ const recent=el('recentReports');
+ if(!recent)return;
+ if(!reports.length){recent.textContent='Belum ada laporan pemeriksaan.';return;}
+ recent.innerHTML=reports.slice(0,5).map(r=>`<div class="recent-row"><b>${escapeHtml(r.customer||'Tanpa nama pelanggan')}</b><br>${escapeHtml(r.brand)} ${escapeHtml(r.model)}<br><small>${escapeHtml(r.date)} • ${escapeHtml(r.status||'Perlu verifikasi teknisi')}</small></div>`).join('');
+}
+
+
+let latestRootAnalysis = '';
+function analyzeRootReadiness(){
+ const get=id=>(document.getElementById(id)?.value||'').trim();
+ const brand=get('engineBrand'), model=get('engineModel'), android=get('engineAndroid');
+ const build=get('engineBuild'), region=get('engineRegion'), boot=get('engineBoot');
+ const firmware=get('engineFirmware'), consent=get('engineConsent');
+ const out=document.getElementById('rootEngineResult');
+ if(!brand||!model||!boot||!consent){
+  out.textContent='Lengkapi minimal merek, model/kode model, status bootloader, dan izin pemilik.';
+  latestRootAnalysis='';return;
+ }
+ const findings=[];
+ let status='PERLU VERIFIKASI TEKNISI';
+ let advice='Belum cukup bukti untuk menyatakan perangkat kompatibel. Cocokkan dokumentasi resmi untuk kode model, wilayah, dan build firmware yang persis.';
+ if(consent==='no'){
+  status='JANGAN LANJUT — IZIN BELUM ADA';
+  advice='Minta persetujuan pemilik perangkat terlebih dahulu. Jangan melakukan perubahan sistem tanpa izin.';
+ } else if(boot==='locked'){
+  status='BELUM SIAP UNTUK PATCH / PEMASANGAN ROOT';
+  advice='Bootloader masih terkunci. Periksa apakah produsen menyediakan prosedur unlock resmi untuk kode model dan wilayah ini. Unlock dapat menghapus data dan menurunkan keamanan.';
+ } else if(boot==='unknown'){
+  status='PERLU PEMERIKSAAN BOOTLOADER';
+  advice='Status bootloader belum diketahui. Verifikasi langsung pada perangkat menggunakan prosedur resmi produsen sebelum memilih metode.';
+ } else if(boot==='unlocked' && firmware==='exact' && build && android){
+  status='PRASYARAT AWAL TERPENUHI — WAJIB VERIFIKASI';
+  advice='Bootloader dilaporkan terbuka dan berkas firmware dinyatakan cocok. Teknisi tetap harus memeriksa checksum, varian, sumber firmware, dan panduan resmi sebelum tindakan.';
+ } else if(boot==='unlocked'){
+  status='BOOTLOADER TERBUKA — BERKAS BELUM TERVERIFIKASI';
+  advice='Jangan patch atau flash dulu. Pastikan boot image berasal dari firmware yang sama persis dengan build, wilayah, dan varian perangkat.';
+ }
+ if(!android)findings.push('Versi Android belum diisi.');
+ if(!build)findings.push('Nomor build/firmware belum diisi.');
+ if(!region)findings.push('Wilayah/varian belum diisi.');
+ if(firmware==='different')findings.push('Berkas firmware berbeda: jangan gunakan untuk perangkat ini.');
+ if(firmware==='none')findings.push('Boot image yang sesuai belum tersedia.');
+ if(firmware==='')findings.push('Kecocokan boot image belum diketahui.');
+ if(brand==='Huawei')findings.push('Dukungan unlock/root dapat sangat terbatas pada sebagian model; wajib cek kebijakan resmi dan dokumentasi model spesifik.');
+ const lines=[
+  'HASIL ANALISIS ROOT MASTER TOOLS v1.8',
+  'Status: '+status,
+  'Merek: '+brand,
+  'Model/kode model: '+model,
+  'Android: '+(android||'Belum diisi'),
+  'Build/firmware: '+(build||'Belum diisi'),
+  'Wilayah/varian: '+(region||'Belum diisi'),
+  'Bootloader: '+(boot==='locked'?'Terkunci':boot==='unlocked'?'Sudah terbuka':'Tidak diketahui'),
+  'Kecocokan firmware: '+(firmware==='exact'?'Dinyatakan cocok persis':firmware==='different'?'Berbeda':firmware==='none'?'Belum tersedia':'Belum diketahui'),
+  'Izin pemilik: '+(consent==='yes'?'Ada':'Belum ada'),
+  '',
+  'Penilaian: '+advice,
+  findings.length?'Catatan tambahan:':'',
+  ...findings.map(x=>'• '+x),
+  '',
+  'PENTING: Hasil ini bukan bukti kompatibilitas root, bukan instruksi flash, dan bukan jaminan berhasil. Verifikasi sumber resmi produsen dan dokumentasi teknis untuk kode model serta build yang tepat.'
+ ].filter(Boolean);
+ latestRootAnalysis=lines.join('\n');
+ out.innerHTML='<b>'+escapeHtml(status)+'</b><br><br>'+escapeHtml(advice)+'<br><br>'+(findings.length?'<b>Yang masih perlu diperiksa:</b><br>'+findings.map(x=>'• '+escapeHtml(x)).join('<br>'):'Tidak ada kolom tambahan yang terdeteksi kosong.')+'<br><br><b>Perangkat:</b> '+escapeHtml(brand+' '+model)+'<br><b>Android/build:</b> '+escapeHtml((android||'Belum diisi')+' / '+(build||'Belum diisi'));
+}
+function copyRootAnalysis(){
+ if(!latestRootAnalysis){alert('Jalankan analisis terlebih dahulu.');return;}
+ if(navigator.clipboard?.writeText){
+  navigator.clipboard.writeText(latestRootAnalysis).then(()=>alert('Hasil analisis disalin.')).catch(()=>prompt('Salin hasil analisis ini:',latestRootAnalysis));
+ }else{prompt('Salin hasil analisis ini:',latestRootAnalysis);}
+}
+
+
+let editingCompatId = '';
+function getCompatRecords(){
+ try{const x=JSON.parse(localStorage.getItem('rmt_compat_database')||'[]');return Array.isArray(x)?x:[]}
+ catch(e){return []}
+}
+function saveCompatRecords(rows){
+ try{localStorage.setItem('rmt_compat_database',JSON.stringify(rows));return true}
+ catch(e){alert('Penyimpanan gagal. Periksa ruang penyimpanan browser.');return false}
+}
+function resetCompatForm(){
+ ['compatBrand','compatModel','compatAndroid','compatRegion','compatSource','compatNotes','compatReviewed'].forEach(id=>document.getElementById(id).value='');
+ document.getElementById('compatUnlock').value='unknown';
+ document.getElementById('compatRoot').value='unknown';
+ document.getElementById('compatFirmware').value='unknown';
+ editingCompatId='';
+ document.getElementById('compatMessage').textContent='Formulir siap untuk data perangkat baru.';
+}
+function saveCompatRecord(){
+ const val=id=>(document.getElementById(id).value||'').trim();
+ const brand=val('compatBrand'), model=val('compatModel');
+ if(!brand||!model){document.getElementById('compatMessage').textContent='Merek dan model/kode model wajib diisi.';return;}
+ const source=val('compatSource');
+ if(source && !/^https:\/\//i.test(source)){
+  document.getElementById('compatMessage').textContent='Gunakan tautan HTTPS untuk sumber dokumentasi.';return;
+ }
+ const rows=getCompatRecords();
+ const item={
+  id:editingCompatId||('compat_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),
+  brand,model,android:val('compatAndroid'),region:val('compatRegion'),
+  unlock:val('compatUnlock'),root:val('compatRoot'),firmware:val('compatFirmware'),
+  reviewed:val('compatReviewed'),source,notes:val('compatNotes'),
+  updatedAt:new Date().toISOString()
+ };
+ const index=rows.findIndex(x=>x.id===item.id);
+ if(index>=0)rows[index]=item;else rows.unshift(item);
+ if(!saveCompatRecords(rows))return;
+ document.getElementById('compatMessage').textContent='Data perangkat berhasil '+(index>=0?'diperbarui.':'disimpan.')+' Status tidak otomatis dianggap terverifikasi.';
+ resetCompatForm();renderCompatDatabase();
+}
+function compatLabel(type,value){
+ const labels={
+  unlock:{unknown:'Belum diverifikasi',yes:'Ada dokumentasi resmi',no:'Tidak tersedia menurut sumber resmi',conditional:'Bersyarat / terbatas'},
+  root:{unknown:'Belum diverifikasi',documented:'Ada dokumentasi spesifik model',notdocumented:'Belum ditemukan dokumentasi spesifik',unsupported:'Tidak didukung / belum diketahui aman'},
+  firmware:{unknown:'Belum diperiksa',exact:'Dicocokkan dengan build persis',mismatch:'Tidak cocok',unavailable:'Berkas belum tersedia'}
+ };
+ return (labels[type]&&labels[type][value])||'Belum diverifikasi';
+}
+function renderCompatDatabase(){
+ const box=document.getElementById('compatList');if(!box)return;
+ const q=(document.getElementById('compatSearch')?.value||'').toLowerCase().trim();
+ const rows=getCompatRecords().filter(r=>[r.brand,r.model,r.android,r.region,r.notes].join(' ').toLowerCase().includes(q));
+ if(!rows.length){box.innerHTML='<div class="history-item">Tidak ada data yang cocok. Tambahkan data perangkat di formulir atas.</div>';return;}
+ box.innerHTML=rows.map(r=>`<div class="history-item">
+  <b>${escapeHtml(r.brand)} — ${escapeHtml(r.model)}</b><br>
+  <small>Android/build: ${escapeHtml(r.android||'Belum dicatat')} • Wilayah: ${escapeHtml(r.region||'Belum dicatat')}</small><br>
+  Unlock: ${escapeHtml(compatLabel('unlock',r.unlock))}<br>
+  Metode root: ${escapeHtml(compatLabel('root',r.root))}<br>
+  Firmware: ${escapeHtml(compatLabel('firmware',r.firmware))}<br>
+  <small>Verifikasi: ${escapeHtml(r.reviewed||'Belum dicatat')} • Sumber: ${r.source?`<a href="${escapeHtml(r.source)}" target="_blank" rel="noopener noreferrer">Buka dokumentasi</a>`:'Belum dicantumkan'}</small>
+  ${r.notes?`<p>${escapeHtml(r.notes)}</p>`:''}
+  <button class="btn secondary" type="button" onclick="editCompatRecord('${r.id}')">Edit</button>
+  <button class="btn secondary" type="button" onclick="deleteCompatRecord('${r.id}')">Hapus</button>
+ </div>`).join('');
+}
+function editCompatRecord(id){
+ const r=getCompatRecords().find(x=>x.id===id);if(!r)return;
+ const map={compatBrand:r.brand,compatModel:r.model,compatAndroid:r.android,compatRegion:r.region,compatUnlock:r.unlock,compatRoot:r.root,compatFirmware:r.firmware,compatReviewed:r.reviewed,compatSource:r.source,compatNotes:r.notes};
+ Object.entries(map).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.value=v||'';});
+ editingCompatId=id;
+ document.getElementById('compatMessage').textContent='Mengedit data perangkat. Tekan Simpan data perangkat untuk menyimpan perubahan.';
+ document.getElementById('compatDatabase').scrollIntoView({behavior:'smooth'});
+}
+function deleteCompatRecord(id){
+ if(!confirm('Hapus catatan kompatibilitas ini dari browser?'))return;
+ saveCompatRecords(getCompatRecords().filter(x=>x.id!==id));renderCompatDatabase();
+}
+function exportCompatCSV(){
+ const rows=getCompatRecords();
+ if(!rows.length){alert('Belum ada data kompatibilitas untuk diekspor.');return;}
+ const keys=['brand','model','android','region','unlock','root','firmware','reviewed','source','notes'];
+ const csv='\uFEFF'+[keys,...rows.map(r=>keys.map(k=>r[k]||''))].map(row=>row.map(csvCell).join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='root-master-tools-device-compatibility.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+
+
+let latestPreflightReport='';
+function runTechnicalPreflight(){
+ const val=id=>(document.getElementById(id)?.value||'').trim();
+ const d={brand:val('preBrand'),model:val('preModel'),android:val('preAndroid'),build:val('preBuild'),region:val('preRegion'),boot:val('preBoot'),consent:val('preConsent'),backup:val('preBackup'),source:val('preSource'),checksum:val('preChecksum')};
+ const out=document.getElementById('preflightResult');
+ if(!d.brand||!d.model||!d.build||!d.region||!d.boot||!d.consent){out.textContent='Lengkapi minimal merek, kode model, build, wilayah, bootloader, dan persetujuan pemilik.';latestPreflightReport='';return;}
+ const norm=x=>String(x||'').toLowerCase().replace(/\s+/g,' ').trim();
+ const records=getCompatRecords();
+ const matches=records.filter(r=>norm(r.brand)===norm(d.brand)&&norm(r.model)===norm(d.model));
+ const exact=matches.filter(r=>norm(r.android)===norm(d.android+' / '+d.build)||norm(r.android)===norm(d.build)||norm(r.android)===norm(d.android+' '+d.build));
+ const exactRegion=exact.filter(r=>norm(r.region)===norm(d.region));
+ const issues=[];
+ if(d.consent!=='yes')issues.push('Persetujuan pemilik belum dikonfirmasi.');
+ if(d.boot!=='unlocked')issues.push(d.boot==='locked'?'Bootloader masih terkunci; jangan lanjut ke patch atau pemasangan.':'Status bootloader belum diketahui.');
+ if(d.backup!=='yes')issues.push('Cadangan data belum dikonfirmasi lengkap.');
+ if(d.source!=='yes')issues.push('Dokumentasi resmi yang cocok dengan model dan wilayah belum diverifikasi.');
+ if(d.checksum!=='yes')issues.push('Checksum berkas firmware belum diverifikasi.');
+ if(!matches.length)issues.push('Tidak ada catatan database lokal untuk merek dan kode model persis ini.');
+ else if(!exact.length)issues.push('Tidak ada catatan database dengan versi Android/build yang sama persis.');
+ else if(!exactRegion.length)issues.push('Tidak ada catatan database dengan wilayah/varian yang sama persis.');
+ const verifiedRecord=exactRegion.find(r=>r.unlock==='yes'&&r.root==='documented'&&r.firmware==='exact'&&r.source);
+ if(!verifiedRecord)issues.push('Database belum memiliki bukti lengkap: dokumentasi unlock, metode model-spesifik, firmware cocok, dan sumber HTTPS.');
+ let status='BELUM SIAP — VERIFIKASI BELUM LENGKAP';
+ if(d.consent!=='yes')status='JANGAN LANJUT — IZIN PEMILIK BELUM ADA';
+ else if(d.boot==='locked')status='BELUM SIAP — BOOTLOADER TERKUNCI';
+ else if(d.boot==='unlocked'&&issues.length===0)status='PRASYARAT PEMERIKSAAN TERPENUHI — TINJAUAN TEKNISI TETAP WAJIB';
+ const lines=['ROOT MASTER TOOLS v1.8 — LAPORAN TECHNICAL PREFLIGHT','Status: '+status,'Merek: '+d.brand,'Kode model: '+d.model,'Android: '+(d.android||'Tidak diisi'),'Build: '+d.build,'Wilayah/varian: '+d.region,'Bootloader: '+d.boot,'Persetujuan pemilik: '+d.consent,'Cadangan data: '+(d.backup||'Belum dikonfirmasi'),'Dokumentasi resmi: '+(d.source||'Belum diperiksa'),'Checksum: '+(d.checksum||'Belum diperiksa'),'Catatan database lokal: '+(exactRegion.length?'Ada catatan dengan model/build/region cocok':'Tidak ditemukan kecocokan persis'),'', 'Hal yang harus diselesaikan:',...(issues.length?issues.map(x=>'• '+x):['• Tidak ada kekurangan pada pemeriksaan formulir ini.']), '', 'BATASAN: Ini bukan verifikasi langsung perangkat dan bukan konfirmasi bahwa root aman/berhasil. Tidak ada perintah unlock, patch, flash, atau bypass yang dijalankan.'];
+ latestPreflightReport=lines.join('\n');
+ out.innerHTML='<b>'+escapeHtml(status)+'</b><br><br><b>Kecocokan database:</b> '+(exactRegion.length?'Model, build, dan wilayah ditemukan':'Belum ada kecocokan persis')+'<br><br><b>Daftar pemeriksaan:</b><br>'+(issues.length?issues.map(x=>'• '+escapeHtml(x)).join('<br>'):'Semua isian pemeriksaan awal terpenuhi. Tetap wajib ditinjau teknisi.')+'<br><br><span class="hint">Tidak ada tindakan pada perangkat yang dilakukan.</span>';
+}
+function copyPreflightReport(){if(!latestPreflightReport){alert('Jalankan pemeriksaan teknis terlebih dahulu.');return;}if(navigator.clipboard?.writeText){navigator.clipboard.writeText(latestPreflightReport).then(()=>alert('Laporan teknis disalin.')).catch(()=>prompt('Salin laporan ini:',latestPreflightReport));}else prompt('Salin laporan ini:',latestPreflightReport);}
+
+document.addEventListener('DOMContentLoaded',()=>{showHistory();renderCustomers();refreshDashboard();renderCompatDatabase();});
+
+</script>
+</body></html>
